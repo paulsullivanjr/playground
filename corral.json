@@ -1,6 +1,11 @@
 {
   "packages": [],
-  "deps": [],
+  "deps": [
+    {
+      "locator": "github.com/ponylang/hobby.git",
+      "version": ""
+    }
+  ],
   "info": {
     "description": "",
     "homepage": "",

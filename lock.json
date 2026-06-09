@@ -21,6 +21,10 @@
       "revision": "2.0.1"
     },
     {
+      "locator": "github.com/ponylang/postgres.git",
+      "revision": "0.6.0"
+    },
+    {
       "locator": "github.com/ponylang/hobby.git",
       "revision": "main"
     },

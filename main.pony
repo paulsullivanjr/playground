@@ -4,9 +4,15 @@ use lori = "lori"
 
 actor Main is hobby.ServerNotify
   let _env: Env
+  let _db: Db
 
   new create(env: Env) =>
     _env = env
+
+    // Connect to Postgres at startup. Holding _db keeps the actor (and its
+    // Session) alive for the life of the program.
+    _db = Db(lori.TCPConnectAuth(env.root), DbConfig(env.vars), env.out)
+
     let auth = lori.TCPListenAuth(env.root)
     let app = hobby.Application
       .>get("/", {(ctx) =>
